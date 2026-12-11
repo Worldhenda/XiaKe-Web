@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XIAKE 侠客 — 旗舰级全金属工业格斗机器人</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Architectural Loading Curtain -->
+  <div id="cad-loader" class="cad-loader">
+    <div class="loader-inner">
+      <div class="loader-wordmark">XIAKE <span>侠客</span></div>
+      <div class="loader-line"><div id="loader-bar-fill" class="loader-fill"></div></div>
+      <div class="loader-caption">
+        <span id="loader-status">LOADING REAL CAD STUDIO</span>
+        <span id="loader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Fixed Full-Viewport 3D Showroom Stage -->
+  <div id="stage-shell" class="stage-shell">
+    <!-- Oversized Monumental Ghost Watermark behind the 3D Robot -->
+    <div class="stage-watermark" aria-hidden="true">XIAKE</div>
+    <div id="main-3d-canvas" class="stage-canvas"></div>
+    <div id="hover-tooltip" class="hover-tooltip"></div>
+  </div>
+
+  <!-- Ultra-Minimal Automotive Header -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand">
+      <span class="brand-latin">XIAKE</span>
+      <span class="brand-sep"></span>
+      <span class="brand-cn">侠客</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#hero">01 概览</a>
+      <a href="#design">02 设计</a>
+      <a href="#engineering">03 工程</a>
+      <a href="#exploded">04 拆解</a>
+      <a href="#materials">05 材质</a>
+      <a href="#specs">06 规格</a>
+    </nav>
+    <div class="header-actions">
+      <button id="btn-header-fullscreen" class="text-btn">全屏 3D</button>
+      <button id="btn-export-glb" class="outline-btn">导出 GLB</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 — HERO: Bold Fullscreen Automotive Reveal -->
+    <section id="hero" class="chapter-hero">
+      <div class="hero-top-row">
+        <div class="hero-top-copy">
+          <p class="eyebrow">EDITION 01 · FULL METAL ARCHITECTURE</p>
+          <h1 class="hero-headline">侠客<span class="headline-slash">/</span>XIAKE</h1>
+          <p class="hero-sub">源自原生 CAD 的精密金属雕塑。阳极氧化酒红、拉丝不锈钢与黑曜影棚的纯粹对话。</p>
+        </div>
+
+        <!-- Real-Time Studio HDRI Lighting Switcher -->
+        <div class="mood-switcher" aria-label="影棚灯光模式">
+          <span class="mood-label">STUDIO LIGHT</span>
+          <div class="mood-pills">
+            <button class="mood-btn active" data-mood="obsidian">暗黑影棚</button>
+            <button class="mood-btn" data-mood="silver">银灰展厅</button>
+            <button class="mood-btn" data-mood="crimson">赤红首映</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-gesture">DRAG ROTATE · SCROLL ZOOM · RIGHT PAN · DOUBLE-CLICK RESET</div>
+
+        <div class="minimal-cam-bar">
+          <button class="cam-link active" data-cam="hero">主视</button>
+          <button class="cam-link" data-cam="front">正面</button>
+          <button class="cam-link" data-cam="side">侧面</button>
+          <button class="cam-link" data-cam="top">顶部</button>
+          <button class="cam-link" data-cam="back">背面</button>
+          <span class="cam-sep"></span>
+          <button id="btn-hero-reset" class="cam-link">重置</button>
+          <button id="btn-hero-rotate" class="cam-link">巡航</button>
+          <a href="#exploded" class="cam-link cam-cta">进入拆解 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — DESIGN: Bold Asymmetric Editorial Magazine Spread -->
+    <section id="design" class="chapter-solid chapter-light">
+      <div class="editorial-wrap">
+        <div class="design-intro-grid">
+          <div class="giant-num" aria-hidden="true">02</div>
+          <div class="design-intro-text">
+            <p class="eyebrow">02 — SCULPTURAL DESIGN</p>
+            <h2 class="display-title">不为讨好而妥协，<br />每一毫米皆是金属宣言。</h2>
+            <p class="lead-copy">
+              红、黑、银三色工业装甲构成极简而极具攻击性的比例张力。所有轮廓、倒角与零件关系严格忠于原始 Fusion 360 工程文件，呈现顶级跑车般的低趴雕塑感。
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-feature-stage">
+          <figure class="editorial-hero-plate">
+            <img src="./assets/renders/hero_studio.jpg" alt="XIAKE 侠客暗黑工业棚拍主视觉" />
+          </figure>
+          <div class="floating-manifesto">
+            <span class="manifesto-tag">STUDIO PHOTOGRAPHY</span>
+            <p>「当 4.0mm 阳极氧化酒红顶甲遇上环向拉丝不锈钢滚筒，桌面格斗机器人首次拥有了奢侈工业品的重量与呼吸感。」</p>
+          </div>
+        </div>
+
+        <div class="staggered-duo">
+          <figure class="duo-frame duo-left">
+            <img src="./assets/renders/gallery_front.jpg" alt="正面视角棚拍" />
+            <figcaption><strong>01 / FRONT DRUM</strong> — 环向拉丝不锈钢滚筒与前置楔形切角</figcaption>
+          </figure>
+          <figure class="duo-frame duo-right">
+            <img src="./assets/renders/gallery_side.jpg" alt="侧面视角棚拍" />
+            <figcaption><strong>02 / SIDE PROFILE</strong> — 喷砂哑光黑护轮侧甲与四驱硫化橡胶轮组</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — ENGINEERING: Monumental Swiss Blueprint Telemetry -->
+    <section id="engineering" class="chapter-solid chapter-dark">
+      <div class="editorial-wrap">
+        <div class="chapter-header-split">
+          <div>
+            <p class="eyebrow">03 — PRECISION ENGINEERING</p>
+            <h2 class="display-title">原生 STEP 实测，<br />零虚构的机械秩序。</h2>
+          </div>
+          <p class="lead-copy">
+            网页 3D 场景直接由原始 <code>侠客.step</code>（ISO 10303-21）经 OpenCASCADE WASM 实时细分构建。不改变任何长宽高比例，不增删任何零件，每一项数据均由实时几何测量得出。
+          </p>
+        </div>
+
+        <div class="monumental-metrics">
+          <div class="metric-item">
+            <div class="metric-value" id="m-length">121.2<span>MM</span></div>
+            <div class="metric-label">整机实测长度 / LENGTH</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value" id="m-width">94.0<span>MM</span></div>
+            <div class="metric-label">整机实测宽度 / WIDTH</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value" id="m-height">25.8<span>MM</span></div>
+            <div class="metric-label">整机实测高度 / HEIGHT</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value" id="m-parts">90<span>PCS</span></div>
+            <div class="metric-label">原生 CAD 实体 / SOLIDS</div>
+          </div>
+        </div>
+
+        <div class="engineering-split">
+          <figure class="eng-plate">
+            <img src="./assets/renders/gallery_angle45.jpg" alt="45度角工程结构棚拍" />
+          </figure>
+          <div class="eng-list">
+            <div class="eng-row">
+              <span class="eng-idx">A / 01</span>
+              <h4>CNC 精铣一体底盘与轮舱斜筋</h4>
+              <p>完整保留原始底盘框架、斜向支撑筋板及全部安装孔位，赋予整机扎实刚性。</p>
+            </div>
+            <div class="eng-row">
+              <span class="eng-idx">B / 02</span>
+              <h4>四驱独立轮组与高精度同轴度</h4>
+              <p>原始四轮布局精确接地，哑光硫化橡胶胎与阳极氧化红 CNC 轮毂材质层次分明。</p>
+            </div>
+            <div class="eng-row">
+              <span class="eng-idx">C / 03</span>
+              <h4>双 N20 减速电机与 JST XHP-3 原生装配</h4>
+              <p>真实还原原始 STEP 装配体中的金属减速电机、皮带轮与工程尼龙接插件位置。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — EXPLODED VIEW: Fullscreen Cinema 3D Disassembly Theater -->
+    <section id="exploded" class="chapter-exploded">
+      <div class="viewfinder-corners" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="exploded-top">
+        <div>
+          <p class="eyebrow">04 — EXPLODED ARCHITECTURE</p>
+          <h2 class="exploded-title">原生装配 · 有序拆解</h2>
+        </div>
+
+        <aside class="part-readout" id="part-readout">
+          <div class="readout-kicker" id="ro-layer">REAL STEP ASSEMBLY</div>
+          <div class="readout-name" id="ro-name">点击任意零件检视详情</div>
+          <div class="readout-dims" id="ro-dims">支持自由旋转、缩放、平移与分层高亮</div>
+          <div class="readout-mat" id="ro-mat">所有尺寸均由 侠客.step 实时计算</div>
+        </aside>
+      </div>
+
+      <div class="exploded-console">
+        <div class="console-row">
+          <button id="btn-exp-play" class="console-btn console-primary">展开拆解</button>
+          <button id="btn-exp-pause" class="console-btn">暂停</button>
+          <button id="btn-exp-reset" class="console-btn">复原</button>
+          <div class="console-scrubber">
+            <input id="exp-slider" type="range" min="0" max="100" value="0" />
+            <span id="exp-pct">0%</span>
+          </div>
+          <span class="cam-sep"></span>
+          <button class="console-btn layer-tab active" data-layer="1">总成</button>
+          <button class="console-btn layer-tab" data-layer="2">顶甲</button>
+          <button class="console-btn layer-tab" data-layer="3">侧甲</button>
+          <button class="console-btn layer-tab" data-layer="5">滚筒</button>
+          <button class="console-btn layer-tab" data-layer="6">轮组</button>
+          <button class="console-btn layer-tab" data-layer="7">内构</button>
+          <span class="cam-sep"></span>
+          <button id="btn-exp-fullscreen" class="console-btn">全屏</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — MATERIALS: Luxury Tactile Specimen Gallery -->
+    <section id="materials" class="chapter-solid chapter-light">
+      <div class="editorial-wrap">
+        <div class="design-intro-grid">
+          <div class="giant-num" aria-hidden="true">05</div>
+          <div class="design-intro-text">
+            <p class="eyebrow">05 — SURFACE &amp; MATERIALS</p>
+            <h2 class="display-title">金属工艺与表面质感。</h2>
+            <p class="lead-copy">
+              阳极氧化酒红 6061 铝合金、环向拉丝 304 不锈钢、喷砂哑光黑护甲与工业硫化橡胶，每一处表面处理皆忠于真实机械制造标准。
+            </p>
+          </div>
+        </div>
+
+        <div class="materials-showcase">
+          <article class="mat-feature">
+            <div class="mat-visual-official">
+              <img src="./assets/textures/top_armor_official.png" alt="官方侠客阳极氧化红顶甲贴图" />
+            </div>
+            <div class="mat-meta">
+              <span class="mat-code">SPECIMEN 01 / ANODIZED 6061-T6</span>
+              <h3>官方「侠客」阳极氧化酒红顶甲</h3>
+              <p>精准呈现官方「侠客」书法笔触与双切口黑边，结合细腻喷砂与阳极氧化工艺，在光影流转间展现沉稳深邃的金属光泽。</p>
+            </div>
+          </article>
+
+          <div class="mat-grid-4">
+            <article class="mat-tile">
+              <div class="mat-swatch swatch-steel"></div>
+              <span class="mat-code">02 / 304 STAINLESS</span>
+              <h3>拉丝不锈钢滚筒</h3>
+              <p>环向车削拉丝工艺与精密倒角，呈现冷冽锐利的银灰金属光泽。</p>
+            </article>
+            <article class="mat-tile">
+              <div class="mat-swatch swatch-alu"></div>
+              <span class="mat-code">03 / BILLET 6061</span>
+              <h3>CNC 精铣铝合金</h3>
+              <p>实心铝合金精铣本色，勾勒锋利机械切角与扎实工业分量感。</p>
+            </article>
+            <article class="mat-tile">
+              <div class="mat-swatch swatch-black"></div>
+              <span class="mat-code">04 / BEAD-BLASTED BLACK</span>
+              <h3>喷砂哑光黑护甲</h3>
+              <p>细腻微磨砂暗黑金属表面，搭配标志性暗红三重箭头饰纹。</p>
+            </article>
+            <article class="mat-tile">
+              <div class="mat-swatch swatch-rubber"></div>
+              <span class="mat-code">05 / VULCANIZED RUBBER</span>
+              <h3>工业硫化哑光橡胶</h3>
+              <p>高抓地力哑光橡胶胎面，与内部阳极红 CNC 轮毂形成鲜明质感反差。</p>
+            </article>
+          </div>
+        </div>
+
+        <figure class="editorial-hero-plate" style="margin-top: 72px;">
+          <img src="./assets/renders/gallery_top.jpg" alt="顶部俯视商业棚拍" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 — SPECIFICATIONS: Luxury Automotive Technical Dossier -->
+    <section id="specs" class="chapter-solid chapter-dark">
+      <div class="editorial-wrap">
+        <div class="chapter-header-split">
+          <div>
+            <p class="eyebrow">06 — TECHNICAL DOSSIER</p>
+            <h2 class="display-title">经原始 CAD 确认的规格档案。</h2>
+          </div>
+          <p class="lead-copy">所有几何数据实时读取自 <code>侠客.step</code>，确保展示与制造 100% 一致。</p>
+        </div>
+
+        <div class="spec-sheet">
+          <div class="spec-line">
+            <span class="spec-key">唯一几何数据源</span>
+            <span class="spec-val">Fusion 360 原始导出文件 <code>侠客.step</code>（ISO 10303-21 AP242）</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-key">实测整机尺寸（长 × 宽 × 高）</span>
+            <span class="spec-val" id="spec-dims">读取中...</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-key">原始装配实体数</span>
+            <span class="spec-val" id="spec-parts">读取中...</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-key">高精度 NURBS 细分面数</span>
+            <span class="spec-val" id="spec-tris">读取中...</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-key">光影与渲染管线</span>
+            <span class="spec-val">360° 柔光影棚 HDRI（3 种实时灯光氛围）· 镜面黑曜倒影展台 · UnrealBloom 镜头微光 · ACES Filmic 色调映射</span>
+          </div>
+          <div class="spec-line">
+            <span class="spec-key">全平台交互能力</span>
+            <span class="spec-val">左键旋转 · 滚轮缩放 · 右键平移 · 触屏双指缩放 · 双击重置 · 全屏 3D · 爆炸暂停/复原 · 一键 GLB 导出</span>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>XIAKE 侠客 · FLAGSHIP 3D PRODUCT EXPERIENCE</span>
+          <span>AUTHENTIC FUSION 360 CAD · REAL-TIME PBR STUDIO</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
